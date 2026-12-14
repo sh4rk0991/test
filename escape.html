@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intent tests</title>
+<style>
+  body{font:16px system-ui;background:#111;color:#eee;margin:16px}
+  a{display:block;padding:14px;margin:8px 0;background:#1d2b3a;color:#9cf;
+    border-radius:8px;text-decoration:none;word-break:break-all}
+  input{width:100%;padding:10px;font:14px monospace;box-sizing:border-box}
+</style>
+
+<h3>Intent tests</h3>
+<a href="intent://#Intent;action=android.settings.SETTINGS;end">1. Settings</a>
+<a href="intent://#Intent;component=com.android.settings/.Settings;end">2. Settings (component)</a>
+<a href="intent://#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end">3. Developer options</a>
+<a href="intent://#Intent;component=com.android.settings/.Settings$DevelopmentSettingsActivity;end">4. Developer (nested)</a>
+<a href="intent://#Intent;action=android.settings.MANAGE_APPLICATIONS_SETTINGS;end">5. App list</a>
+<a href="intent://#Intent;action=android.intent.action.VIEW;type=application/vnd.android.package-archive;end">6. Package installer</a>
+<a href="intent://#Intent;action=android.intent.action.VIEW;component=com.android.documentsui/.files.FilesActivity;end">7. DocumentsUI</a>
+<a href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end">8. Launcher</a>
+<a href="intent://#Intent;action=android.settings.SETTINGS;S.browser_fallback_url=https%3A%2F%2Fexample.com;end">9. Fallback test</a>
+
+<h3>Custom</h3>
+<form onsubmit="location.href=document.getElementById('u').value;return false">
+  <input id="u" value="intent://#Intent;action=android.settings.SETTINGS;end">
+  <button>Go</button>
+</form>
